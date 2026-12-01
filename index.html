@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<!-- saved from url=(0038)#home -->
+<html lang="ar" dir="rtl"><head>
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="brandName">سفراء الزمن</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#0077be">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+<div class="logo">
+  <i class="fas fa-compass"></i>
+  <span data-i18n="brandName">سفراء الزمن</span>
+</div>
+<ul>
+<li><a href="#home" data-i18n="homeNav">الرئيسية</a></li>
+<li><a href="#places" data-i18n="placesNav">الأماكن القريبة</a></li>
+<li><a href="#exp" data-i18n="experienceNav">شارك تجربتك</a></li>
+<li><a href="#footer" data-i18n="contactNav">تواصل معنا</a></li>
+</ul>
+<div class="language-switch" role="group" aria-label="اختيار لغة الصفحة">
+  <button type="button" data-language="ar" class="active" aria-pressed="true">عربي</button>
+  <button type="button" data-language="en" aria-pressed="false">English</button>
+</div>
+</nav>
+
+    
+<!-- HERO -->
+<section id="home" class="hero">
+<div class="hero-overlay">
+<h1 data-i18n="heroTitle">اكتشف سحر عدن</h1>
+<a href="#exp" class="btn-primary" data-i18n="startButton">ابدأ</a>
+</div>
+</section>
+    
+    <!-- ===== NEARBY PLACES ===== -->
+<section id="places" class="section">
+<h2 class="section-title" data-i18n="placesTitle">الأماكن القريبة</h2>
+
+<div class="places">
+
+<div class="place-card">
+<img src="./images/5.jpg">
+
+    <div class="place-content">
+<h3 data-i18n="adenMall">عدن مول</h3>
+<p data-i18n="adenMallDesc">أشهر مركز تسوق في عدن</p>
+<a href="https://maps.google.com/?q=%D8%B9%D8%AF%D9%86+%D9%85%D9%88%D9%84" data-map-ar="عدن مول" data-map-en="Aden Mall" target="_blank" class="place-btn" data-i18n="mapButton">عرض على الخريطة</a>
+</div>
+</div>
+
+<div class="place-card">
+<img src="./images/t.jpg">
+    <div class="place-content">
+<h3 data-i18n="adenCisterns">صهاريج عدن</h3>
+<p data-i18n="cisternsDesc">معلم تاريخي شهير في كريتر</p>
+<a href="https://maps.google.com/?q=%D8%B5%D9%87%D8%A7%D8%B1%D9%8A%D8%AC+%D8%B9%D8%AF%D9%86" data-map-ar="صهاريج عدن" data-map-en="Aden Cisterns" target="_blank" class="place-btn" data-i18n="mapButton">عرض على الخريطة</a>
+</div>
+</div>
+
+<div class="place-card">
+    <img src="./images/2%20(3).jpg">
+<div class="place-content">
+<h3 data-i18n="shiraaRestaurant">مطعم الشراع</h3>
+<p data-i18n="restaurantDesc">مطعم مميز بإطلالة بحرية رائعة</p>
+<a href="https://maps.google.com/?q=%D9%85%D8%B7%D8%B9%D9%85+%D8%A7%D9%84%D8%B4%D8%B1%D8%A7%D8%B9+%D8%B9%D8%AF%D9%86" data-map-ar="مطعم الشراع عدن" data-map-en="Al Shiraa Restaurant Aden" target="_blank" class="place-btn" data-i18n="mapButton">عرض على الخريطة</a>
+</div>
+</div>
+
+</div>
+</section>
+
+
+<!-- EXPERIENCES -->
+<section id="exp" class="section">
+<h2 class="section-title" data-i18n="shareTitle">شارك تجربتك</h2>
+
+<button class="primary-btn" id="openBtn" data-i18n="addExperience">إضافة تجربة</button>
+
+<div id="gallery" class="gallery"></div>
+</section>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+<div class="modal-content">
+
+<h3 style="text-align:center" data-i18n="modalTitle">شاركنا تجربتك</h3>
+
+<form id="form">
+<input type="text" id="name" placeholder="اسمك" data-i18n-placeholder="namePlaceholder" required="">
+<input type="text" id="place" placeholder="المكان" data-i18n-placeholder="placePlaceholder" required="">
+
+<div id="uploadBox" data-i18n="uploadPrompt">اضغط لاختيار صورة</div>
+<input type="file" id="file" accept="image/*" hidden="">
+
+<img id="preview">
+
+<textarea id="comment" placeholder="تعليقك" data-i18n-placeholder="commentPlaceholder" required=""></textarea>
+
+<button type="submit" class="primary-btn" data-i18n="publishButton">نشر</button>
+</form>
+
+</div>
+</div>
+
+<!-- SURVEY -->
+<form id="surveyForm" class="survey-form">
+<input type="text" name="name" placeholder="اسمك" data-i18n-placeholder="namePlaceholder" required="">
+<input type="hidden" name="rating" id="ratingValue">
+
+<textarea name="msg" placeholder="رأيك" data-i18n-placeholder="feedbackPlaceholder" required=""></textarea>
+
+<button class="primary-btn" data-i18n="sendButton">إرسال</button>
+  <div id="expMsg" class="form-message"></div>
+<p id="successMsg" data-i18n="surveySuccess" style="display:none;color:green;text-align:center">
+✅ تم إرسال ردك بنجاح شكراً لك
+</p>
+
+</form>
+    <!-- ===== TOUR GUIDE SECTION ===== -->
+<section class="guide-section">
+  <h2 class="section-title" data-i18n="guideTitle">استكشف عدن</h2>
+
+  <div class="guide-grid">
+
+    <div class="guide-item">
+      <i class="fas fa-utensils"></i>
+      <h4 data-i18n="restaurants">مطاعم</h4>
+      <span data-i18n="restaurantCount">24 مكان</span>
+    </div>
+
+    <div class="guide-item">
+      <i class="fas fa-hotel"></i>
+      <h4 data-i18n="hotels">فنادق</h4>
+      <span data-i18n="hotelCount">12 فندق</span>
+    </div>
+
+    <div class="guide-item">
+      <i class="fas fa-landmark"></i>
+      <h4 data-i18n="landmarks">معالم أثرية</h4>
+      <span data-i18n="landmarkCount">8 مواقع</span>
+    </div>
+
+    <div class="guide-item">
+      <i class="fas fa-shopping-cart"></i>
+      <h4 data-i18n="supermarkets">سوبرماركت</h4>
+      <span data-i18n="supermarketCount">15 متجر</span>
+    </div>
+
+    <div class="guide-item">
+      <i class="fas fa-coffee"></i>
+      <h4 data-i18n="cafes">كافيهات</h4>
+      <span data-i18n="cafeCount">18 كافيه</span>
+    </div>
+
+  </div>
+</section> 
+
+<!-- FOOTER -->
+<footer id="footer">
+<p class="footer-copy">
+  <span class="footer-copy-ar" lang="ar" dir="rtl">© 2026 <span data-i18n="brandName">سفراء الزمن</span></span>
+  <span class="footer-copy-en" lang="en" dir="ltr"><span data-i18n="brandName">سفراء الزمن</span> © 2026</span>
+</p>
+<div class="social">
+<i class="fab fa-facebook"></i>
+<i class="fab fa-instagram"></i>
+<i class="fab fa-twitter"></i>
+</div>
+</footer>
+<!-- حمّل JavaScript الخاص بالموقع أولاً؛ تهيئة اللغة مستقلة عن Supabase -->
+<script src="script.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+</body>
+</html>
